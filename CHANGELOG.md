@@ -7,7 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2027-01-01
+
+Minor bump, not a patch: a new `SessionKind` value breaks an exhaustive `when`.
+
 ### Added
+- `SessionEvent.Started` and `SessionEvent.Summary` carry `origin`, `kind` and
+  `durationTargetSec`, on the wire as `origin`, `kind` and
+  `duration_target_sec`. A phone that did not start the session itself can now
+  tell where it was started and whether it ran to its target. Optional and
+  omitted when null, so older readers are unaffected.
 - `SessionKind.KEYBOARD` and a `default_keyboard_30` preset (30 min, 60 s
   window / 10 s emits) so a typing block can be started from the watch without
   touching the phone. Consumers that map `session_kind` through a closed
